@@ -91,7 +91,7 @@ function show(id) {
 
 function route() {
   $("#account-email").textContent = user ? user.email : "";
-  if (!user) { show("#auth-view"); return; }
+  if (!user) { $("#status-banner").classList.add("hidden"); show("#auth-view"); return; }
   if (!profile) {
     $("#status-banner").textContent = "Sua conta foi criada, mas o perfil ainda não apareceu. Aguarde alguns segundos e recarregue a página.";
     $("#status-banner").classList.remove("hidden");
@@ -109,7 +109,10 @@ function route() {
 function updateStatusBanner(access) {
   const banner = $("#status-banner");
   if (access.state === "trial") {
-    banner.textContent = `Teste grátis: ${access.daysLeft} ${access.daysLeft === 1 ? "dia restante" : "dias restantes"}. Depois, continue com acesso vitalício por ${formatBRL(PRICE_BRL)} em pagamento único.`;
+    banner.innerHTML = `Teste grátis: ${access.daysLeft} ${access.daysLeft === 1 ? "dia restante" : "dias restantes"}. Depois, continue com acesso vitalício por ${formatBRL(PRICE_BRL)} em pagamento único.` +
+      (config.caktoCheckoutUrl
+        ? ` <a href="${esc(config.caktoCheckoutUrl)}" target="_blank" rel="noopener noreferrer">Quero liberar o acesso vitalício agora</a>`
+        : "");
     banner.classList.remove("hidden");
   } else {
     banner.classList.add("hidden");
@@ -519,6 +522,8 @@ function renderConta() {
       <p><strong>Status:</strong> ${esc(statusText)}</p>
       <p><strong>Perfil:</strong> ${Number(profile.height_cm)} cm · ${Number(profile.weight_kg).toLocaleString("pt-BR")} kg ·
         ${esc(GOAL_LABEL[profile.goal] || profile.goal)} · ${esc(LEVEL_LABEL[profile.level] || profile.level)}</p>
+      ${access.state === "trial" && config.caktoCheckoutUrl ? `<p><a class="btn" href="${esc(config.caktoCheckoutUrl)}" target="_blank" rel="noopener noreferrer">Pagar ${formatBRL(PRICE_BRL)} e liberar acesso vitalício</a></p>
+      <p class="small muted">Use no pagamento o mesmo e-mail desta conta para o acesso ser liberado automaticamente.</p>` : ""}
       ${config.supportEmail ? `<p><strong>Suporte:</strong> <a href="mailto:${esc(config.supportEmail)}">${esc(config.supportEmail)}</a></p>` : ""}
       <p><button class="btn secondary" id="btn-edit-profile" type="button">Editar altura, peso e objetivo</button>
          <button class="btn secondary" id="btn-logout" type="button">Sair</button></p>
