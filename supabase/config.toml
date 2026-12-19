@@ -1,0 +1,4 @@
+# Webhook externo (Cakto) não envia JWT do Supabase: a autenticação é a
+# assinatura HMAC validada dentro da função. Por isso verify_jwt = false.
+[functions.cakto-webhook]
+verify_jwt = false

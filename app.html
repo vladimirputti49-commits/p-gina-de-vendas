@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicativo de Calistenia e Nutrição</title>
+<meta name="description" content="Treinos de calistenia, nutrição e motivação. 3 dias de teste grátis.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Calistenia e Nutrição</a>
+    <nav class="topnav" aria-label="Navegação">
+      <a href="index.html">Página inicial</a>
+      <span id="account-email" class="muted small"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="app-shell">
+  <div id="demo-banner" class="banner warn hidden" role="status"></div>
+  <div id="status-banner" class="banner ok hidden" role="status"></div>
+
+  <!-- Autenticação -->
+  <section id="auth-view" class="hidden" aria-labelledby="auth-title">
+    <h1 id="auth-title" style="font-size:2rem">Comece seus 3 dias grátis</h1>
+    <p class="muted">Crie sua conta com e-mail e senha. O teste de 3 dias começa no cadastro, sem cartão. Depois, continue com acesso vitalício por R$ 37 em pagamento único.</p>
+    <form id="auth-form" class="card" novalidate>
+      <label for="auth-email">E-mail</label>
+      <input id="auth-email" type="email" autocomplete="email" required placeholder="voce@email.com">
+      <label for="auth-password">Senha</label>
+      <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Mínimo de 6 caracteres">
+      <p id="auth-error" class="error" role="alert"></p>
+      <p>
+        <button class="btn" type="submit" id="btn-signup">Criar conta e testar grátis</button>
+        <button class="btn secondary" type="button" id="btn-login">Já tenho conta, entrar</button>
+      </p>
+      <p class="small"><button type="button" id="btn-reset" style="background:none;border:none;color:var(--accent-dark);text-decoration:underline;cursor:pointer;font:inherit;padding:0">Esqueci minha senha</button></p>
+      <p class="small muted">Use o mesmo e-mail no cadastro e no pagamento para o acesso ser liberado automaticamente.</p>
+    </form>
+  </section>
+
+  <!-- Onboarding -->
+  <section id="onboarding-view" class="hidden" aria-labelledby="onboarding-title">
+    <h1 id="onboarding-title" style="font-size:2rem">Vamos montar seu perfil</h1>
+    <p class="muted">Altura e peso servem para calcular seu IMC e estimar suas metas diárias. Você pode mudar depois.</p>
+    <form id="onboarding-form" class="card" novalidate>
+      <div class="field-row">
+        <div>
+          <label for="ob-height">Altura (cm)</label>
+          <input id="ob-height" type="number" inputmode="decimal" min="100" max="250" step="0.5" required placeholder="Ex.: 175">
+        </div>
+        <div>
+          <label for="ob-weight">Peso (kg)</label>
+          <input id="ob-weight" type="number" inputmode="decimal" min="30" max="350" step="0.1" required placeholder="Ex.: 72,5">
+        </div>
+      </div>
+      <label for="ob-goal">Objetivo</label>
+      <select id="ob-goal">
+        <option value="emagrecer">Emagrecer</option>
+        <option value="manter" selected>Manter o peso e ganhar força</option>
+        <option value="ganhar_massa">Ganhar massa muscular</option>
+      </select>
+      <label for="ob-level">Nível nos treinos</label>
+      <select id="ob-level">
+        <option value="iniciante" selected>Iniciante</option>
+        <option value="intermediario">Intermediário</option>
+        <option value="avancado">Avançado</option>
+      </select>
+      <label for="ob-activity">Atividade no dia a dia</label>
+      <select id="ob-activity">
+        <option value="sedentario">Sedentário (pouco movimento)</option>
+        <option value="leve" selected>Leve (caminhadas, tarefas)</option>
+        <option value="moderado">Moderado (trabalho ativo ou esporte)</option>
+        <option value="alto">Alto (trabalho físico pesado)</option>
+      </select>
+      <p id="onboarding-error" class="error" role="alert"></p>
+      <button class="btn" type="submit">Salvar e ver meu plano</button>
+    </form>
+  </section>
+
+  <!-- Paywall -->
+  <section id="paywall-view" class="hidden" aria-labelledby="paywall-title">
+    <h1 id="paywall-title" style="font-size:2rem">Seu teste terminou</h1>
+    <div class="card">
+      <p id="paywall-text">Os 3 dias de teste grátis acabaram. Seus dados continuam salvos na sua conta.</p>
+      <p class="price">R$ 37 <small>pagamento único · acesso vitalício</small></p>
+      <ul class="clean">
+        <li>Treinos e biblioteca completa de exercícios</li>
+        <li>Nutrição, diário alimentar e metas</li>
+        <li>Motivação diária e acompanhamento de progresso</li>
+        <li>Sem mensalidade</li>
+      </ul>
+      <p id="checkout-area"></p>
+      <p class="small muted">Pague com o mesmo e-mail desta conta para a liberação ser automática. No checkout você também pode adicionar, se quiser, o Cardápio Prático de 14 Dias (R$ 12,90) e o Desafio Calistenia de 30 Dias (R$ 19,90) — eles vêm desmarcados.</p>
+      <p class="small">Já pagou e o acesso não liberou? <button type="button" id="btn-refresh-access" style="background:none;border:none;color:var(--accent-dark);text-decoration:underline;cursor:pointer;font:inherit;padding:0">Verificar meu acesso de novo</button></p>
+    </div>
+  </section>
+
+  <!-- App principal -->
+  <div id="main-view" class="hidden">
+    <section id="tab-hoje" class="tab-panel" aria-label="Hoje"></section>
+    <section id="tab-treinos" class="tab-panel hidden" aria-label="Treinos"></section>
+    <section id="tab-nutricao" class="tab-panel hidden" aria-label="Nutrição"></section>
+    <section id="tab-progresso" class="tab-panel hidden" aria-label="Progresso"></section>
+    <section id="tab-conta" class="tab-panel hidden" aria-label="Conta"></section>
+  </div>
+</main>
+
+<nav id="tabs" class="tabs hidden" aria-label="Seções do aplicativo">
+  <button type="button" data-tab="hoje" aria-selected="true">Hoje</button>
+  <button type="button" data-tab="treinos" aria-selected="false">Treinos</button>
+  <button type="button" data-tab="nutricao" aria-selected="false">Nutrição</button>
+  <button type="button" data-tab="progresso" aria-selected="false">Progresso</button>
+  <button type="button" data-tab="conta" aria-selected="false">Conta</button>
+</nav>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

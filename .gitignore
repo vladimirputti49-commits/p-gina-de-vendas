@@ -1,1 +1,9 @@
+# Segredos nunca vão para o GitHub
+.env
+.env.*
+supabase/functions/.env
+*.local
+
+# Ferramentas locais
 node_modules/
+.supabase/
